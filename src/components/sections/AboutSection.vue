@@ -66,7 +66,7 @@
 }
 
 .about-paragraph--lead {
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.1875rem, 2.2vw, 1.75rem);
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.025em;

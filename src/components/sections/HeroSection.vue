@@ -2,7 +2,7 @@
   <section id="home" class="hero">
     <div aria-hidden="true" class="hero-glow" />
 
-    <HeroVisual v-if="!mobile" />
+    <HeroVisual />
 
     <div class="app-container hero-content">
       <div v-reveal class="availability-badge">
@@ -21,7 +21,7 @@
 
       <div v-reveal="240" class="hero-actions">
         <PillButton href="#contact" icon="mdi-arrow-top-right" variant="solid">Start your project</PillButton>
-        <PillButton href="#projects" icon="mdi-arrow-down">See live projects</PillButton>
+        <PillButton class="hero-secondary-action" href="#projects" icon="mdi-arrow-down">See live projects</PillButton>
       </div>
     </div>
 
@@ -31,16 +31,13 @@
 
 <script lang="ts" setup>
   import { defineAsyncComponent } from 'vue'
-  import { useDisplay } from 'vuetify'
   import PillButton from '@/components/ui/PillButton.vue'
   import { profile } from '@/data/profile'
 
-  // Three.js is a heavy dependency (~230KB gzipped) that only ever renders
-  // on desktop (`v-if="!mobile"` above) — code-splitting it out of the main
-  // bundle means mobile visitors never pay for it.
+  // Three.js is a heavy dependency (~230KB gzipped): code-splitting it out of
+  // the main bundle lets the hero text paint first, and the 3D shape fades in
+  // once its chunk arrives.
   const HeroVisual = defineAsyncComponent(() => import('@/components/ui/HeroVisual.vue'))
-
-  const { mobile } = useDisplay()
 </script>
 
 <style scoped>
@@ -119,5 +116,39 @@
 
 .hero-wordmark-dot {
   color: rgb(var(--v-theme-primary));
+}
+
+/* Phones: the copy starts right under the nav (badge first) with one call to
+   action; the 3D shape fills the space below it, down to the wordmark. */
+@media (max-width: 599px) {
+  .hero-content {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    padding-block: 20px 0;
+  }
+
+  .hero-wordmark {
+    order: 2;
+  }
+
+  .hero-headline {
+    margin-top: 18px;
+    font-size: 1.625rem;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  .hero-subtext {
+    margin-top: 10px;
+    font-size: 0.9375rem;
+  }
+
+  .hero-actions {
+    margin-top: 22px;
+  }
+
+  .hero-secondary-action {
+    display: none;
+  }
 }
 </style>

@@ -1,69 +1,68 @@
 <template>
-  <header class="app-header" :class="{ 'app-header--scrolled': scrolled }">
-    <nav aria-label="Primary" class="nav-pill">
-      <a aria-label="Nadim El Chammaii, home" class="nav-wordmark" href="#">nadim<span class="text-primary">.</span>dev</a>
+  <header class="app-header" :class="{ 'app-header--scrolled': scrolled, 'app-header--open': menuOpen }">
+    <div class="nav-shell">
+      <nav aria-label="Primary" class="nav-bar">
+        <a aria-label="Nadim El Chammaii, home" class="nav-wordmark" href="#" @click="menuOpen = false">nadim<span class="text-primary">.</span>dev</a>
 
-      <div v-if="mdAndUp" class="nav-links">
-        <a
-          v-for="item in navItems"
-          :key="item.href"
-          class="nav-link"
-          :href="item.href"
-        >{{ item.label }}</a>
+        <div v-if="mdAndUp" class="nav-links">
+          <a
+            v-for="item in navItems"
+            :key="item.href"
+            class="nav-link"
+            :href="item.href"
+          >{{ item.label }}</a>
+        </div>
+
+        <div class="nav-actions">
+          <v-btn
+            :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+            density="comfortable"
+            icon
+            variant="text"
+            @click="toggleTheme"
+          >
+            <v-icon :icon="isDark ? 'mdi-weather-sunny' : 'mdi-weather-night'" size="20" />
+          </v-btn>
+
+          <v-btn
+            v-if="!mdAndUp"
+            aria-controls="mobile-menu"
+            :aria-expanded="menuOpen"
+            :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
+            density="comfortable"
+            icon
+            variant="text"
+            @click="menuOpen = !menuOpen"
+          >
+            <v-icon :icon="menuOpen ? 'mdi-close' : 'mdi-menu'" />
+          </v-btn>
+        </div>
+      </nav>
+
+      <!-- Mobile menu: the pill itself grows downward into a card. -->
+      <div
+        v-if="!mdAndUp"
+        id="mobile-menu"
+        :aria-hidden="!menuOpen"
+        class="nav-menu"
+        :inert="!menuOpen"
+      >
+        <nav aria-label="Mobile" class="nav-menu-inner">
+          <a
+            v-for="item in navItems"
+            :key="item.href"
+            class="nav-menu-link"
+            :href="item.href"
+            @click="menuOpen = false"
+          >{{ item.label }}</a>
+        </nav>
       </div>
-
-      <div class="nav-actions">
-        <v-btn
-          :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-          density="comfortable"
-          icon
-          variant="text"
-          @click="toggleTheme"
-        >
-          <v-icon :icon="isDark ? 'mdi-weather-sunny' : 'mdi-weather-night'" size="20" />
-        </v-btn>
-
-        <v-btn
-          v-if="!mdAndUp"
-          aria-label="Open menu"
-          density="comfortable"
-          icon
-          variant="text"
-          @click="drawer = true"
-        >
-          <v-icon icon="mdi-menu" />
-        </v-btn>
-      </div>
-    </nav>
-  </header>
-
-  <v-navigation-drawer
-    v-model="drawer"
-    color="surfaceContainerLow"
-    location="right"
-    temporary
-    width="300"
-  >
-    <div class="d-flex justify-end pa-3">
-      <v-btn aria-label="Close menu" icon variant="text" @click="drawer = false">
-        <v-icon icon="mdi-close" />
-      </v-btn>
     </div>
-
-    <nav aria-label="Mobile" class="drawer-links">
-      <a
-        v-for="item in navItems"
-        :key="item.href"
-        class="drawer-link"
-        :href="item.href"
-        @click="drawer = false"
-      >{{ item.label }}</a>
-    </nav>
-  </v-navigation-drawer>
+  </header>
 </template>
 
 <script lang="ts" setup>
-  import { onBeforeUnmount, onMounted, ref } from 'vue'
+  import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
   import { useDisplay } from 'vuetify'
   import { useAppTheme } from '@/composables/useAppTheme'
   import { navItems } from '@/data/navigation'
@@ -71,7 +70,20 @@
   const { mdAndUp } = useDisplay()
   const { isDark, toggleTheme } = useAppTheme()
 
-  const drawer = ref(false)
+  const menuOpen = ref(false)
+
+  // Close the menu if the screen grows into the desktop layout, or on Escape.
+  watch(mdAndUp, desktop => {
+    if (desktop) {
+      menuOpen.value = false
+    }
+  })
+
+  function onKeydown (event: KeyboardEvent) {
+    if (event.key === 'Escape') {
+      menuOpen.value = false
+    }
+  }
 
   // The pill is transparent over the hero and gains a blurred backdrop once
   // the page scrolls, so it stays legible over any section.
@@ -83,10 +95,12 @@
   onMounted(() => {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('keydown', onKeydown)
   })
 
   onBeforeUnmount(() => {
     window.removeEventListener('scroll', onScroll)
+    window.removeEventListener('keydown', onKeydown)
   })
 </script>
 
@@ -101,26 +115,35 @@
   pointer-events: none;
 }
 
-.nav-pill {
+.nav-shell {
   pointer-events: auto;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   max-width: 880px;
-  height: 60px;
   margin-inline: auto;
-  padding-inline: 24px 10px;
-  border-radius: 9999px;
+  overflow: hidden;
+  border-radius: 30px;
   background-color: rgba(var(--v-theme-surfaceContainerHigh), 0.35);
   border: 1px solid rgba(var(--v-theme-onSurface), 0.08);
   backdrop-filter: blur(18px) saturate(140%);
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.app-header--scrolled .nav-pill {
+.app-header--scrolled .nav-shell,
+.app-header--open .nav-shell {
   background-color: rgba(var(--v-theme-surfaceContainerHigh), 0.72);
   border-color: rgba(var(--v-theme-onSurface), 0.1);
+}
+
+.app-header--open .nav-shell {
+  background-color: rgba(var(--v-theme-surfaceContainerHigh), 0.94);
+}
+
+.nav-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding-inline: 24px 10px;
 }
 
 .nav-wordmark {
@@ -161,19 +184,43 @@
   align-items: center;
 }
 
-.drawer-links {
-  display: flex;
-  flex-direction: column;
-  padding: 8px 24px;
+.nav-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.drawer-link {
-  padding-block: 14px;
-  font-size: 1.75rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+.app-header--open .nav-menu {
+  grid-template-rows: 1fr;
+}
+
+.nav-menu-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-inline: 24px;
+  opacity: 0;
+  transition: opacity 0.25s ease, padding 0.4s ease;
+}
+
+.app-header--open .nav-menu-inner {
+  padding-block: 4px 20px;
+  opacity: 1;
+}
+
+.nav-menu-link {
+  padding-block: 10px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: rgb(var(--v-theme-onSurface));
   text-decoration: none;
-  border-bottom: 1px solid rgba(var(--v-theme-onSurface), 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-menu,
+  .nav-menu-inner {
+    transition: none;
+  }
 }
 </style>

@@ -83,4 +83,10 @@
   gap: 8px;
   margin-top: 18px;
 }
+
+@media (max-width: 599px) {
+  .experience-role {
+    font-size: 1.25rem;
+  }
+}
 </style>

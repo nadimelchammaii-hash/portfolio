@@ -16,6 +16,7 @@
   let renderer: THREE.WebGLRenderer | undefined
   let animationFrameId = 0
   let handleResize: (() => void) | undefined
+  let visibilityObserver: IntersectionObserver | undefined
 
   onMounted(() => {
     const el = container.value
@@ -24,13 +25,19 @@
     const width = el.clientWidth
     const height = el.clientHeight
 
+    const isPhone = window.matchMedia('(max-width: 599px)').matches
+
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000)
-    camera.position.z = 5
+    // Closer on phones, where the shape gets a strip between text and wordmark.
+    camera.position.z = isPhone ? 3 : 5
 
-    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
+    // Phones get a lighter renderer: no antialiasing and a lower pixel-ratio
+    // cap. The wireframe is small and soft, so the difference isn't visible,
+    // but it roughly halves the GPU work on high-density screens.
+    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isPhone })
     renderer.setSize(width, height)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isPhone ? 1.5 : 2))
     el.append(renderer.domElement)
 
     const group = new THREE.Group()
@@ -91,7 +98,16 @@
         animationFrameId = requestAnimationFrame(animate)
         renderFrame()
       }
-      animate()
+
+      // Only spin while the hero is on screen: no point burning battery on a
+      // shape nobody can see once the visitor has scrolled down.
+      visibilityObserver = new IntersectionObserver(([entry]) => {
+        cancelAnimationFrame(animationFrameId)
+        if (entry?.isIntersecting) {
+          animate()
+        }
+      })
+      visibilityObserver.observe(el)
     }
 
     handleResize = () => {
@@ -107,6 +123,7 @@
 
   onBeforeUnmount(() => {
     if (handleResize) window.removeEventListener('resize', handleResize)
+    visibilityObserver?.disconnect()
     cancelAnimationFrame(animationFrameId)
     for (const item of disposables) item.dispose()
     renderer?.dispose()
@@ -125,5 +142,21 @@
   z-index: -1;
   opacity: 0.7;
   pointer-events: none;
+}
+
+/* Phones: instead of sitting behind the copy, the shape becomes its own
+   block that fills whatever space is left between the text and the
+   wordmark (it's ordered after the copy in HeroSection), and runs a little
+   under the wordmark. Oversized on purpose and cropped by the screen edges. */
+@media (max-width: 599px) {
+  .hero-visual {
+    position: relative;
+    inset: auto;
+    order: 1;
+    flex: 1 1 auto;
+    min-height: 260px;
+    margin-bottom: -56px;
+    opacity: 0.85;
+  }
 }
 </style>

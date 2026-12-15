@@ -242,6 +242,30 @@
   transition: background-color 0.2s ease;
 }
 
+@media (max-width: 599px) {
+  .project-card {
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  .project-visual {
+    border-radius: 14px;
+  }
+
+  .project-footer {
+    gap: 12px;
+    padding: 14px 4px 4px 8px;
+  }
+
+  .project-title {
+    font-size: 1.1875rem;
+  }
+
+  .project-outcome {
+    font-size: 0.875rem;
+  }
+}
+
 /* ---- Case study dialog ---- */
 .details {
   display: flex;

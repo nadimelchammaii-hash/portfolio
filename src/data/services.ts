@@ -4,7 +4,7 @@ export const services: ServiceItem[] = [
   {
     id: 'web-apps',
     title: 'Web apps from idea to production',
-    description: 'Laravel + Vue, deployed with Docker & HTTPS.',
+    description: 'Full-stack apps, deployed with Docker & HTTPS.',
     deliverable: 'Delivered as source code, deployed, and documented for handover.',
     icon: 'mdi-rocket-launch-outline',
   },
@@ -16,8 +16,8 @@ export const services: ServiceItem[] = [
     icon: 'mdi-robot-outline',
   },
   {
-    id: 'laravel-support',
-    title: 'Fix, extend or deploy your Laravel app',
+    id: 'app-support',
+    title: 'Fix, extend or deploy your existing app',
     description: 'Bugs, new features, performance, server setup.',
     deliverable: 'Delivered as a tested fix or feature, merged into your codebase.',
     icon: 'mdi-wrench-outline',

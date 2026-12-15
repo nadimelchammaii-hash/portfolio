@@ -9,7 +9,7 @@
     </div>
 
     <!--
-      Each slide pins to the viewport (desktop) while the next one scrolls up
+      Each slide pins to the viewport while the next one scrolls up
       over it, so the projects stack like a deck. Behind every card the
       project's name runs as a giant ticker.
     -->
@@ -62,11 +62,13 @@
 }
 
 .project-slide {
-  position: relative;
+  position: sticky;
+  top: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 48px 16px;
+  height: 100svh;
+  padding: calc(var(--nav-offset) - 8px) 16px 32px;
   /* Opaque so a slide fully covers the one pinned beneath it. */
   background-color: rgb(var(--v-theme-background));
   overflow-x: clip;
@@ -74,10 +76,7 @@
 
 @media (min-width: 840px) {
   .project-slide {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    padding: calc(var(--nav-offset) - 8px) 24px 32px;
+    padding-inline: 24px;
   }
 }
 
@@ -96,6 +95,14 @@
   letter-spacing: -0.05em;
   white-space: nowrap;
   color: rgba(var(--v-theme-onBackground), 0.92);
+}
+
+/* On phones the card fills the width, so the ticker behind it would only
+   show as clipped letters at the edges. */
+@media (max-width: 599px) {
+  .project-ticker {
+    display: none;
+  }
 }
 
 .project-slide-card {
