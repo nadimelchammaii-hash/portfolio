@@ -11,7 +11,9 @@
         v-for="(step, i) in processSteps"
         :key="step.id"
         v-reveal="i * 90"
+        class="process-step"
         :step="step"
+        :style="{ '--step-index': i }"
       />
     </div>
 
@@ -38,6 +40,15 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
+}
+
+/* Phones: the steps pin under the nav one after another and stack like a
+   deck, each peeking a little lower than the one before it. */
+@media (max-width: 599px) {
+  .process-step {
+    position: sticky;
+    top: calc(var(--nav-offset) + var(--step-index) * 14px);
+  }
 }
 
 @media (min-width: 600px) {

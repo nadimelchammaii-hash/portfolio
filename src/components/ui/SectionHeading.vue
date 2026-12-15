@@ -39,7 +39,7 @@
 }
 
 .section-heading-title {
-  font-size: clamp(2.25rem, 5.2vw, 4rem);
+  font-size: clamp(1.875rem, 5.2vw, 4rem);
 }
 
 .section-heading-subtitle {

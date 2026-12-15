@@ -1,6 +1,6 @@
 # Nadim El Chammaii — Portfolio
 
-My personal portfolio site: a single-page site that presents my work as a full-stack (Laravel & Vue.js) developer, the projects I've shipped, and how to hire me for freelance work.
+My personal portfolio site: a single-page site that presents my work as a software and web app developer, the projects I've shipped, and how to hire me for freelance work.
 
 **🔗 Live demo: [nadimdev.vercel.app](https://nadimdev.vercel.app/)**
 

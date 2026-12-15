@@ -68,4 +68,19 @@
   line-height: 1.5;
   color: rgba(var(--v-theme-onSurface), 0.5);
 }
+
+@media (max-width: 599px) {
+  .service-card {
+    padding: 22px;
+  }
+
+  .service-title {
+    font-size: 1.0625rem;
+  }
+
+  .service-description {
+    margin-top: 14px;
+    font-size: 0.9375rem;
+  }
+}
 </style>

@@ -135,7 +135,7 @@
 .contact-heading {
   margin-top: 28px;
   max-width: 14ch;
-  font-size: clamp(3rem, 9vw, 7rem);
+  font-size: clamp(2.5rem, 9vw, 7rem);
 }
 
 .contact-intro {
@@ -151,6 +151,20 @@
   justify-content: center;
   gap: 12px;
   margin-top: 32px;
+}
+
+/* Phones: one column of equal-width buttons instead of a ragged wrap. */
+@media (max-width: 599px) {
+  .contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .contact-actions > * {
+    justify-content: space-between;
+  }
 }
 
 .contact-form {
