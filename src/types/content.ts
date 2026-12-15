@@ -82,4 +82,6 @@ export interface ProcessStep {
   step: number
   title: string
   description: string
+  /** mdi icon shown at the top of the step card. */
+  icon: string
 }

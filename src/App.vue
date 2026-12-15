@@ -4,7 +4,7 @@
 
     <AppHeader />
 
-    <v-main id="main-content" class="grid-bg" tabindex="-1">
+    <v-main id="main-content" tabindex="-1">
       <router-view />
     </v-main>
 
@@ -36,9 +36,9 @@
   padding: 12px 20px;
   background-color: rgb(var(--v-theme-primaryContainer));
   color: rgb(var(--v-theme-onPrimaryContainer));
-  font-family: var(--font-mono);
   font-size: 0.875rem;
-  border-radius: 4px;
+  font-weight: 600;
+  border-radius: 9999px;
   text-decoration: none;
   transition: top 0.2s ease;
 }

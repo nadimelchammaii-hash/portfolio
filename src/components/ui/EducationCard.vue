@@ -1,20 +1,18 @@
 <template>
-  <v-card class="education-card" elevation="0">
-    <div class="d-flex ga-4">
-      <div class="education-icon">
-        <v-icon color="primary" icon="mdi-school-outline" />
-      </div>
+  <article class="education-card surface-card">
+    <span class="education-icon">
+      <v-icon icon="mdi-school-outline" size="20" />
+    </span>
 
-      <div>
-        <h3 class="education-degree font-mono">{{ entry.degree }}</h3>
-        <p class="education-institution text-medium-emphasis font-mono">{{ entry.institution }}</p>
+    <div>
+      <h3 class="education-degree">{{ entry.degree }}</h3>
+      <p class="education-institution">{{ entry.institution }}</p>
 
-        <p class="education-period font-mono text-medium-emphasis">
-          {{ entry.period }}<template v-if="entry.gpa"> · GPA {{ entry.gpa }}</template>
-        </p>
-      </div>
+      <p class="education-period">
+        {{ entry.period }}<template v-if="entry.gpa"> · GPA {{ entry.gpa }}</template>
+      </p>
     </div>
-  </v-card>
+  </article>
 </template>
 
 <script lang="ts" setup>
@@ -27,39 +25,39 @@
 
 <style scoped>
 .education-card {
+  display: flex;
+  gap: 16px;
   padding: 24px;
-  background-color: rgb(var(--v-theme-surfaceContainer));
-  border: 1px solid rgba(var(--v-theme-outlineVariant), 0.3);
-  border-radius: 4px;
-  transition: border-color 0.2s ease;
-}
-
-.education-card:hover {
-  border-color: rgba(var(--v-theme-primary), 0.3);
 }
 
 .education-icon {
   flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
-  background-color: rgb(var(--v-theme-surface));
-  border: 1px solid rgba(var(--v-theme-outlineVariant), 0.2);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: rgba(var(--v-theme-onSurface), 0.06);
+  border: 1px solid rgba(var(--v-theme-onSurface), 0.08);
 }
 
 .education-degree {
   font-size: 1.0625rem;
-  margin-bottom: 4px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
 .education-institution {
-  margin-bottom: 4px;
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  color: rgb(var(--v-theme-onSurfaceVariant));
 }
 
 .education-period {
-  font-size: 0.75rem;
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: rgba(var(--v-theme-onSurface), 0.5);
 }
 </style>

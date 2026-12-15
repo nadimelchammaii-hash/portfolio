@@ -1,20 +1,25 @@
 <template>
   <section id="contact" class="app-container section-spacing contact-section">
-    <p class="font-mono text-primary contact-eyebrow">08. What's Next?</p>
-    <h2 class="contact-heading">Have a project in mind?</h2>
-
-    <p class="contact-intro text-medium-emphasis">
-      Tell me what you need. I reply within 24 hours.
-    </p>
-
-    <div class="availability-badge font-mono d-flex align-center ga-2 contact-badge">
+    <div v-reveal class="availability-badge contact-badge">
       <span class="pulse-dot" />
       {{ profile.availabilityBadge }}
     </div>
 
-    <v-form ref="formRef" class="contact-form" @submit.prevent="handleSubmit">
+    <h2 v-reveal="80" class="contact-heading display-heading">Let's build something<span class="text-primary">.</span></h2>
+
+    <p v-reveal="160" class="contact-intro">
+      Tell me what you need. I reply within 24 hours.
+    </p>
+
+    <div v-reveal="220" class="contact-actions">
+      <PillButton external :href="whatsappUrl()" icon="mdi-whatsapp" variant="solid">Chat on WhatsApp</PillButton>
+      <PillButton external :href="`mailto:${profile.email}`" icon="mdi-email-outline">Email me</PillButton>
+      <PillButton external :href="UPWORK_URL" icon="mdi-briefcase-outline">Hire me on Upwork</PillButton>
+    </div>
+
+    <v-form ref="formRef" v-reveal="280" class="contact-form surface-card" @submit.prevent="send('whatsapp')">
       <div class="contact-field">
-        <label class="font-mono contact-label" for="contact-name">Name</label>
+        <label class="contact-label" for="contact-name">Name</label>
 
         <v-text-field
           id="contact-name"
@@ -27,7 +32,7 @@
       </div>
 
       <div class="contact-field">
-        <label class="font-mono contact-label" for="contact-email">Email</label>
+        <label class="contact-label" for="contact-email">Email</label>
 
         <v-text-field
           id="contact-email"
@@ -41,7 +46,7 @@
       </div>
 
       <div class="contact-field">
-        <label class="font-mono contact-label" for="contact-message">Message</label>
+        <label class="contact-label" for="contact-message">Message</label>
 
         <v-textarea
           id="contact-message"
@@ -54,65 +59,42 @@
         />
       </div>
 
-      <v-btn block color="primaryContainer" size="large" type="submit">
-        Send Message
-        <v-icon end icon="mdi-send-outline" />
-      </v-btn>
+      <div class="contact-submit-row">
+        <v-btn
+          class="contact-submit"
+          color="primaryContainer"
+          rounded="pill"
+          size="x-large"
+          type="submit"
+        >
+          <v-icon icon="mdi-whatsapp" start />
+          Send on WhatsApp
+        </v-btn>
 
-      <p class="contact-form-note font-mono text-medium-emphasis">
-        Opens your email client with this pre-filled. Nothing is sent from this page directly.
+        <v-btn
+          class="contact-submit"
+          rounded="pill"
+          size="x-large"
+          variant="outlined"
+          @click="send('email')"
+        >
+          <v-icon icon="mdi-email-outline" start />
+          Send by email
+        </v-btn>
+      </div>
+
+      <p class="contact-form-note">
+        Opens WhatsApp or your email app in a new tab with this message pre-filled. Nothing is sent from this page directly.
       </p>
     </v-form>
 
-    <div class="d-flex justify-center ga-2 contact-socials">
-      <v-btn
-        aria-label="GitHub profile"
-        :href="profile.githubUrl"
-        icon
-        rel="noopener noreferrer"
-        target="_blank"
-        variant="text"
-      >
-        <v-icon icon="mdi-github" />
-      </v-btn>
-
-      <v-btn
-        aria-label="LinkedIn profile"
-        :href="profile.linkedinUrl"
-        icon
-        rel="noopener noreferrer"
-        target="_blank"
-        variant="text"
-      >
-        <v-icon icon="mdi-linkedin" />
-      </v-btn>
-
-      <v-btn
-        :aria-label="`Email ${profile.email}`"
-        :href="`mailto:${profile.email}`"
-        icon
-        variant="text"
-      >
-        <v-icon icon="mdi-email-outline" />
-      </v-btn>
-
-      <v-btn
-        aria-label="Upwork profile"
-        :href="UPWORK_URL"
-        icon
-        rel="noopener noreferrer"
-        target="_blank"
-        variant="text"
-      >
-        <v-icon icon="mdi-briefcase-outline" />
-      </v-btn>
-    </div>
   </section>
 </template>
 
 <script lang="ts" setup>
   import { ref } from 'vue'
-  import { profile, UPWORK_URL } from '@/data/profile'
+  import PillButton from '@/components/ui/PillButton.vue'
+  import { profile, UPWORK_URL, whatsappUrl } from '@/data/profile'
 
   const formRef = ref()
   const name = ref('')
@@ -126,79 +108,105 @@
   ]
   const messageRules = [(v: string) => !!v || 'Message is required']
 
-  async function handleSubmit () {
+  async function send (channel: 'whatsapp' | 'email') {
     const { valid } = await formRef.value.validate()
-    if (!valid) return
+    if (!valid) {
+      return
+    }
 
-    const subject = encodeURIComponent(`Portfolio contact from ${name.value}`)
-    const body = encodeURIComponent(`${message.value}\n\n${name.value} (${email.value})`)
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
+    const signature = `${name.value} (${email.value})`
+    const url = channel === 'whatsapp'
+      ? whatsappUrl(`Hi Nadim, ${message.value}\n\n${signature}`)
+      : `mailto:${profile.email}?subject=${encodeURIComponent(`Portfolio contact from ${name.value}`)}&body=${encodeURIComponent(`${message.value}\n\n${signature}`)}`
+
+    // New tab, so the portfolio stays open behind it.
+    window.open(url, '_blank', 'noopener')
   }
 </script>
 
 <style scoped>
 .contact-section {
-  max-width: 40rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
 }
 
-.contact-eyebrow {
-  font-size: 0.8125rem;
-  letter-spacing: 0.05em;
-  margin-bottom: 16px;
-}
-
 .contact-heading {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 40px;
-  letter-spacing: -0.02em;
-  margin-bottom: 16px;
-}
-
-@media (min-width: 840px) {
-  .contact-heading {
-    font-size: 56px;
-    letter-spacing: -0.03em;
-  }
+  margin-top: 28px;
+  max-width: 14ch;
+  font-size: clamp(3rem, 9vw, 7rem);
 }
 
 .contact-intro {
-  font-size: 18px;
-  line-height: 1.6;
-  margin-bottom: 24px;
+  margin-top: 20px;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  color: rgb(var(--v-theme-onSurfaceVariant));
 }
 
-.contact-badge {
-  margin-bottom: 48px;
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
 }
 
 .contact-form {
-  text-align: left;
+  width: 100%;
+  max-width: 40rem;
+  margin-top: 64px;
   padding: 32px;
-  background-color: rgb(var(--v-theme-surfaceContainer));
-  border: 1px solid rgba(var(--v-theme-outlineVariant), 0.3);
-  border-radius: 4px;
+  text-align: left;
+  border-radius: 24px;
+}
+
+@media (max-width: 599px) {
+  .contact-form {
+    padding: 22px;
+  }
 }
 
 .contact-field {
-  margin-bottom: 20px;
+  margin-bottom: 8px;
 }
 
 .contact-label {
   display: block;
-  font-size: 0.8125rem;
   margin-bottom: 8px;
-  color: rgb(var(--v-theme-onSurfaceVariant));
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(var(--v-theme-onSurface));
+}
+
+.contact-form :deep(.v-field) {
+  border-radius: 14px;
+}
+
+.contact-submit-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (min-width: 600px) {
+  .contact-submit-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.contact-submit {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
 }
 
 .contact-form-note {
-  margin-top: 12px;
-  font-size: 0.75rem;
+  margin-top: 14px;
+  font-size: 0.8125rem;
   text-align: center;
-}
-
-.contact-socials {
-  margin-top: 32px;
+  color: rgba(var(--v-theme-onSurface), 0.5);
 }
 </style>

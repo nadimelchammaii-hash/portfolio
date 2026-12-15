@@ -21,3 +21,12 @@ export const profile: Profile = {
 }
 
 export const UPWORK_URL = 'https://www.upwork.com/freelancers/~01c1a4163effd63221?mp_source=share'
+
+// WhatsApp number in international format, digits only (country code first, no "+" or spaces).
+export const WHATSAPP_NUMBER = '96178989231'
+export const WHATSAPP_GREETING = 'Hi Nadim, I saw your portfolio and I\'d like to talk about a project.'
+
+/** wa.me link that opens a WhatsApp chat with the given pre-filled message. */
+export function whatsappUrl (text: string = WHATSAPP_GREETING): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
+}

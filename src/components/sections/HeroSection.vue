@@ -1,91 +1,43 @@
 <template>
-  <section id="home" class="hero d-flex align-center">
+  <section id="home" class="hero">
+    <div aria-hidden="true" class="hero-glow" />
+
     <HeroVisual v-if="!mobile" />
 
     <div class="app-container hero-content">
-      <div class="availability-badge font-mono d-flex align-center ga-2">
+      <div v-reveal class="availability-badge">
         <span class="pulse-dot" />
         {{ profile.availabilityBadge }}
       </div>
 
-      <h1 class="hero-headline">
+      <h1 v-reveal="80" class="hero-headline">
         {{ profile.heroHeadline }}
-        <span class="hero-accent text-primary">{{ profile.heroHeadlineAccent }}</span>
+        <span class="hero-accent">{{ profile.heroHeadlineAccent }}</span>
       </h1>
 
-      <p class="hero-subtext text-medium-emphasis">
+      <p v-reveal="160" class="hero-subtext">
         {{ profile.heroSubtext }}
       </p>
 
-      <div class="d-flex flex-wrap ga-4 mt-8">
-        <v-btn color="primaryContainer" href="#projects" size="large">
-          See live projects
-          <v-icon end icon="mdi-arrow-right" />
-        </v-btn>
-
-        <v-btn
-          class="font-mono"
-          :href="UPWORK_URL"
-          rel="noopener noreferrer"
-          size="large"
-          target="_blank"
-          variant="outlined"
-        >
-          <v-icon icon="mdi-briefcase-outline" start />
-          Hire me on Upwork
-        </v-btn>
-      </div>
-
-      <a class="hero-cv-link font-mono text-medium-emphasis" :href="profile.cvUrl">
-        <v-icon icon="mdi-download" size="16" />
-        Download CV
-      </a>
-
-      <div class="d-flex ga-2 mt-8 hero-socials">
-        <v-btn
-          aria-label="GitHub profile"
-          :href="profile.githubUrl"
-          icon
-          rel="noopener noreferrer"
-          target="_blank"
-          variant="text"
-        >
-          <v-icon icon="mdi-github" />
-        </v-btn>
-
-        <v-btn
-          aria-label="LinkedIn profile"
-          :href="profile.linkedinUrl"
-          icon
-          rel="noopener noreferrer"
-          target="_blank"
-          variant="text"
-        >
-          <v-icon icon="mdi-linkedin" />
-        </v-btn>
-
-        <v-btn
-          :aria-label="`Email ${profile.email}`"
-          :href="`mailto:${profile.email}`"
-          icon
-          variant="text"
-        >
-          <v-icon icon="mdi-email-outline" />
-        </v-btn>
+      <div v-reveal="240" class="hero-actions">
+        <PillButton href="#contact" icon="mdi-arrow-top-right" variant="solid">Start your project</PillButton>
+        <PillButton href="#projects" icon="mdi-arrow-down">See live projects</PillButton>
       </div>
     </div>
+
+    <div aria-hidden="true" class="hero-wordmark giant-wordmark">nadim<span class="hero-wordmark-dot">.</span>dev</div>
   </section>
 </template>
 
 <script lang="ts" setup>
   import { defineAsyncComponent } from 'vue'
   import { useDisplay } from 'vuetify'
-  import { profile, UPWORK_URL } from '@/data/profile'
+  import PillButton from '@/components/ui/PillButton.vue'
+  import { profile } from '@/data/profile'
 
   // Three.js is a heavy dependency (~230KB gzipped) that only ever renders
-  // on desktop (`v-if="!mobile"` below) — code-splitting it out of the main
-  // bundle means mobile visitors, and anyone before this component mounts,
-  // never pay for it.
+  // on desktop (`v-if="!mobile"` above) — code-splitting it out of the main
+  // bundle means mobile visitors never pay for it.
   const HeroVisual = defineAsyncComponent(() => import('@/components/ui/HeroVisual.vue'))
 
   const { mobile } = useDisplay()
@@ -94,63 +46,78 @@
 <style scoped>
 .hero {
   position: relative;
-  min-height: calc(100svh - 80px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: var(--nav-offset);
   overflow: hidden;
+  isolation: isolate;
+}
+
+/* Warm studio-light backdrop: two soft accent glows fading down into the
+   page background, so the hero melts into the next section. */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(60% 70% at 72% 18%, rgba(var(--v-theme-primary), 0.5), transparent 70%),
+    radial-gradient(45% 55% at 12% 0%, rgba(var(--v-theme-primary), 0.22), transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgb(var(--v-theme-background)) 100%);
 }
 
 .hero-content {
-  position: relative;
-  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-block: 24px;
 }
 
-.availability-badge {
-  margin-bottom: 24px;
-}
-
-/* Matches the Stitch "display-lg" type token: 40px/700/-0.02em on mobile,
-   scaling up to 64px/700/-0.04em at our md breakpoint (840px). Vuetify's
-   own text-h1..h6 classes are a different, generic type scale, so this
-   section defines the exact sizes from the design system directly. */
 .hero-headline {
-  font-family: var(--font-heading);
+  margin-top: 24px;
+  max-width: 34rem;
   font-weight: 700;
-  font-size: 40px;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  max-width: 46rem;
-}
-
-@media (min-width: 840px) {
-  .hero-headline {
-    font-size: 64px;
-    line-height: 1.1;
-    letter-spacing: -0.04em;
-  }
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: rgb(var(--v-theme-onBackground));
 }
 
 .hero-accent {
-  font-style: italic;
-  font-weight: 400;
+  color: rgb(var(--v-theme-primary));
 }
 
 .hero-subtext {
-  font-size: 18px;
-  line-height: 1.6;
-  max-width: 40rem;
-  margin-top: 24px;
+  margin-top: 16px;
+  max-width: 30rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgb(var(--v-theme-onSurfaceVariant));
 }
 
-.hero-cv-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 20px;
-  font-size: 0.8125rem;
-  text-decoration: none;
-  transition: color 0.2s ease;
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
 }
 
-.hero-cv-link:hover {
+.hero-wordmark {
+  position: relative;
+  /* Also capped by viewport height so the wordmark stays in the first
+     screen on short laptop displays. */
+  font-size: min(19vw, 30svh, 290px);
+  text-align: center;
+  color: rgb(var(--v-theme-onBackground));
+  /* Let the baseline sit on the bottom edge like a footer signature. */
+  margin-bottom: -0.04em;
+  pointer-events: none;
+}
+
+.hero-wordmark-dot {
   color: rgb(var(--v-theme-primary));
 }
 </style>

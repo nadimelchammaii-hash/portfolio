@@ -1,88 +1,189 @@
 // Font tokens consumed by src/styles/settings.scss ($heading-font-family,
-// $body-font-family) and by the `.v-code`/code rule below. Actual font
-// files are loaded as @fontsource CSS imports in main.ts.
+// $body-font-family). Font files are loaded as @fontsource imports in main.ts.
 :root {
-  --font-heading: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-heading: 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  // Fixed height of the floating pill nav plus its top offset, used by
+  // sections that need to clear it (hero padding, anchor scroll offset).
+  --nav-offset: 96px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 @layer vuetify-overrides {
+  body {
+    background-color: rgb(var(--v-theme-background));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   code, pre, .v-code {
     font-family: var(--font-mono);
   }
 
+  // Vuetify 4's reset leaves the browser's default heading/paragraph
+  // margins in place; every component here sets its own spacing, so zero
+  // them (layered, so scoped component styles still win).
+  h1, h2, h3, h4, h5, h6, p, ul, ol, figure {
+    margin: 0;
+  }
+
   // Shared content-width constraint used by the header, footer, and every
-  // page section — mirrors the Stitch design's flat 1200px container token.
-  // Deliberately not using v-container's own responsive max-width scale,
-  // since that scale was tuned for the scaffold's original breakpoints and
-  // doesn't match this single flat cap.
+  // page section. Deliberately not v-container: its responsive max-width
+  // scale doesn't match this single flat cap.
   .app-container {
     max-width: 1200px;
     width: 100%;
     margin-inline: auto;
-    padding-inline: 24px;
+    padding-inline: 16px;
   }
 
-  // The Stitch design leans on JetBrains Mono for labels, tags, and dates
-  // throughout every section — this utility gets reused well beyond the
-  // header/footer built in this phase.
-  .font-mono {
-    font-family: var(--font-mono);
+  @media (min-width: 600px) {
+    .app-container {
+      padding-inline: 32px;
+    }
   }
 
-  // Matches the Stitch spacing tokens: 64px vertical rhythm between
-  // sections on mobile, doubling to 128px at our md breakpoint (840px).
+  // 80px vertical rhythm between sections on mobile, 140px on desktop.
   .section-spacing {
-    padding-block: 64px;
+    padding-block: 80px;
   }
 
   @media (min-width: 840px) {
     .section-spacing {
-      padding-block: 128px;
+      padding-block: 140px;
     }
   }
 
-  // Pill badge used in both the Hero and the Contact section to flag
-  // freelance availability — shared here rather than duplicated per
-  // component, same as .pulse-dot and .grid-bg below.
-  .availability-badge {
-    display: inline-flex;
-    padding: 6px 14px;
-    font-size: 0.8125rem;
-    border-radius: 9999px;
-    border: 1px solid rgba(var(--v-theme-outlineVariant), 0.5);
-    background-color: rgb(var(--v-theme-surfaceContainer));
+  // Heavy, tightly tracked display type shared by section headings and the
+  // big contact heading.
+  .display-heading {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: rgb(var(--v-theme-onBackground));
   }
 
-  // Small pulsing status dot, reused by the availability badge above.
+  // Giant wordmark used at the bottom of the hero and the footer. Sized in
+  // vw so "nadim.dev" spans roughly the full content width at any size.
+  .giant-wordmark {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 19vw;
+    line-height: 0.8;
+    letter-spacing: -0.07em;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  @media (min-width: 1400px) {
+    .giant-wordmark {
+      font-size: 290px;
+    }
+  }
+
+  // Rounded surface card used by services, process, experience and the
+  // contact form, so every card on the page shares one look.
+  .surface-card {
+    background:
+      linear-gradient(180deg, rgba(var(--v-theme-onSurface), 0.035), rgba(var(--v-theme-onSurface), 0) 60%),
+      rgb(var(--v-theme-surfaceContainer));
+    border: 1px solid rgba(var(--v-theme-onSurface), 0.07);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .surface-card:hover {
+    border-color: rgba(var(--v-theme-onSurface), 0.16);
+  }
+
+  // Small rounded tag (tech stacks, "Step 1", languages).
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: rgb(var(--v-theme-onSurfaceVariant));
+    background-color: rgba(var(--v-theme-onSurface), 0.05);
+    border: 1px solid rgba(var(--v-theme-onSurface), 0.08);
+  }
+
+  // Pill badge flagging freelance availability (hero and contact).
+  .availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border-radius: 9999px;
+    border: 1px solid rgba(var(--v-theme-onSurface), 0.14);
+    background-color: rgba(var(--v-theme-onSurface), 0.06);
+    backdrop-filter: blur(8px);
+  }
+
   .pulse-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background-color: rgb(var(--v-theme-tertiary));
+    box-shadow: 0 0 0 0 rgba(var(--v-theme-tertiary), 0.6);
     animation: pulse-dot 2s ease-in-out infinite;
   }
 
   @keyframes pulse-dot {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
+    0% { box-shadow: 0 0 0 0 rgba(var(--v-theme-tertiary), 0.55); }
+    70% { box-shadow: 0 0 0 8px rgba(var(--v-theme-tertiary), 0); }
+    100% { box-shadow: 0 0 0 0 rgba(var(--v-theme-tertiary), 0); }
+  }
+
+  // Scroll-reveal state toggled by the v-reveal directive
+  // (src/plugins/reveal.ts): content fades and un-blurs in as it enters
+  // the viewport.
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(8px);
+    transition:
+      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .pulse-dot {
       animation: none;
     }
-  }
 
-  // Reproduces the Stitch design's subtle "graph paper" background. Uses
-  // Vuetify's --v-theme-* CSS variables (each one an "r, g, b" triplet)
-  // so the pattern automatically re-tints itself for light/dark instead of
-  // needing a separate hardcoded color per theme.
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, rgba(var(--v-theme-outlineVariant), 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(var(--v-theme-outlineVariant), 0.05) 1px, transparent 1px);
-    background-size: 40px 40px;
+    .reveal {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      transition: none;
+    }
   }
 }

@@ -1,41 +1,52 @@
 <template>
-  <div>
-    <h2 class="section-heading">
-      <span class="section-heading-index font-mono text-primary">{{ index }}.</span>
-      {{ title }}
-    </h2>
+  <div class="section-heading" :class="{ 'section-heading--center': center }">
+    <div v-reveal class="section-heading-text">
+      <h2 class="section-heading-title display-heading">{{ title }}</h2>
+      <p v-if="subtitle" class="section-heading-subtitle">{{ subtitle }}</p>
+    </div>
 
-    <div class="section-heading-bar" />
+    <div v-if="$slots.action" v-reveal="120" class="section-heading-action">
+      <slot name="action" />
+    </div>
   </div>
 </template>
 
 <script lang="ts" setup>
+  /**
+   * Big, heavy section title. Left-aligned with an optional action (e.g. a
+   * pill button) pushed to the right, or centered with an optional subtitle.
+   */
   defineProps<{
-    index: string
     title: string
+    subtitle?: string
+    center?: boolean
   }>()
 </script>
 
 <style scoped>
-/* Matches the Stitch "headline-md" token: 32px/600/-0.02em. Vuetify's
-   generic text-h* classes don't carry this exact custom scale. */
 .section-heading {
-  font-family: var(--font-heading);
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.section-heading-index {
-  margin-right: 0.4rem;
+.section-heading--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-.section-heading-bar {
+.section-heading-title {
+  font-size: clamp(2.25rem, 5.2vw, 4rem);
+}
+
+.section-heading-subtitle {
   margin-top: 16px;
-  width: 48px;
-  height: 4px;
-  border-radius: 9999px;
-  background-color: rgba(var(--v-theme-outlineVariant), 0.4);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgb(var(--v-theme-onSurfaceVariant));
 }
 </style>
