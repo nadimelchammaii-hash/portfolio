@@ -1,19 +1,22 @@
 <template>
-  <div class="experience-item">
-    <span class="experience-dot" :class="{ 'experience-dot--current': entry.current }" />
-
-    <div class="experience-heading">
-      <h3 class="experience-role font-mono">{{ entry.role }}</h3>
-      <span class="experience-company font-mono text-medium-emphasis">{{ entry.company }}</span>
+  <article class="experience-item surface-card">
+    <div class="experience-meta">
+      <span class="tag-pill experience-period">
+        <span v-if="entry.current" class="pulse-dot" />
+        {{ entry.period }}
+      </span>
     </div>
 
-    <p class="experience-period font-mono text-medium-emphasis">{{ entry.period }}</p>
-    <p class="experience-description text-medium-emphasis">{{ entry.description }}</p>
+    <div class="experience-body">
+      <h3 class="experience-role">{{ entry.role }}</h3>
+      <p class="experience-company">{{ entry.company }}</p>
+      <p class="experience-description">{{ entry.description }}</p>
 
-    <div class="d-flex flex-wrap ga-2">
-      <span v-for="tech in entry.tech" :key="tech" class="experience-tech font-mono">{{ tech }}</span>
+      <div class="experience-tech">
+        <span v-for="tech in entry.tech" :key="tech" class="tag-pill">{{ tech }}</span>
+      </div>
     </div>
-  </div>
+  </article>
 </template>
 
 <script lang="ts" setup>
@@ -26,53 +29,58 @@
 
 <style scoped>
 .experience-item {
-  position: relative;
-  padding-left: 32px;
-}
-
-.experience-dot {
-  position: absolute;
-  left: -5px;
-  top: 6px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: rgb(var(--v-theme-outlineVariant));
-  outline: 4px solid rgb(var(--v-theme-background));
-}
-
-.experience-dot--current {
-  background-color: rgb(var(--v-theme-primaryContainer));
-}
-
-.experience-heading {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 8px;
-  margin-bottom: 4px;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
 }
 
-.experience-role {
-  font-size: 1.0625rem;
-  color: rgb(var(--v-theme-onSurface));
+/* Desktop: period on the left like a timeline label, details on the right. */
+@media (min-width: 840px) {
+  .experience-item {
+    flex-direction: row;
+    gap: 40px;
+    padding: 36px;
+  }
+
+  .experience-meta {
+    flex: 0 0 220px;
+  }
 }
 
 .experience-period {
-  font-size: 0.75rem;
-  margin-bottom: 12px;
+  color: rgb(var(--v-theme-onSurface));
+}
+
+.experience-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.experience-role {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.experience-company {
+  margin-top: 4px;
+  font-weight: 600;
+  color: rgb(var(--v-theme-primary));
 }
 
 .experience-description {
-  margin-bottom: 16px;
-  line-height: 1.5;
+  margin-top: 14px;
+  max-width: 46rem;
+  line-height: 1.6;
+  color: rgb(var(--v-theme-onSurfaceVariant));
 }
 
 .experience-tech {
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 2px;
-  color: rgb(var(--v-theme-primary));
-  background-color: rgba(var(--v-theme-primaryContainer), 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
 }
 </style>

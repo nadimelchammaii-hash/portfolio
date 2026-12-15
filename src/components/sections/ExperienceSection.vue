@@ -1,30 +1,35 @@
 <template>
   <section id="experience" class="app-container section-spacing">
-    <SectionHeading index="04" title="Experience" />
+    <SectionHeading title="Experience">
+      <template #action>
+        <PillButton :href="profile.cvUrl" icon="mdi-download">Download CV</PillButton>
+      </template>
+    </SectionHeading>
 
     <div class="experience-list">
-      <ExperienceItem v-for="entry in experienceEntries" :key="entry.id" class="experience-list-item" :entry="entry" />
+      <ExperienceItem
+        v-for="(entry, i) in experienceEntries"
+        :key="entry.id"
+        v-reveal="i * 90"
+        :entry="entry"
+      />
     </div>
   </section>
 </template>
 
 <script lang="ts" setup>
   import ExperienceItem from '@/components/ui/ExperienceItem.vue'
+  import PillButton from '@/components/ui/PillButton.vue'
   import SectionHeading from '@/components/ui/SectionHeading.vue'
   import { experienceEntries } from '@/data/experience'
+  import { profile } from '@/data/profile'
 </script>
 
 <style scoped>
 .experience-list {
-  position: relative;
-  margin-top: 48px;
-  margin-left: 12px;
-  max-width: 48rem;
-  border-left: 1px solid rgba(var(--v-theme-outlineVariant), 0.3);
-  padding-left: 20px;
-}
-
-.experience-list-item:not(:last-child) {
-  margin-bottom: 40px;
+  margin-top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 </style>

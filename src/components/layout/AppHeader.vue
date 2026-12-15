@@ -1,141 +1,179 @@
 <template>
-  <v-app-bar
-    class="app-header"
-    color="surfaceContainerLowest"
-    :elevation="0"
-    height="80"
-    scroll-behavior="elevate"
-  >
-    <div class="app-container d-flex align-center h-100">
-      <a aria-label="Nadim El Chammaii, home" class="wordmark text-primary" href="#">NADIM.DEV</a>
+  <header class="app-header" :class="{ 'app-header--scrolled': scrolled }">
+    <nav aria-label="Primary" class="nav-pill">
+      <a aria-label="Nadim El Chammaii, home" class="nav-wordmark" href="#">nadim<span class="text-primary">.</span>dev</a>
 
-      <v-spacer />
-
-      <nav v-if="lgAndUp" aria-label="Primary" class="d-flex align-center ga-5 mr-6">
+      <div v-if="mdAndUp" class="nav-links">
         <a
           v-for="item in navItems"
           :key="item.href"
-          class="nav-link text-medium-emphasis"
+          class="nav-link"
           :href="item.href"
         >{{ item.label }}</a>
-      </nav>
+      </div>
 
-      <v-btn
-        :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-        icon
-        variant="text"
-        @click="toggleTheme"
-      >
-        <v-icon :icon="isDark ? 'mdi-weather-sunny' : 'mdi-weather-night'" />
-      </v-btn>
+      <div class="nav-actions">
+        <v-btn
+          :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+          density="comfortable"
+          icon
+          variant="text"
+          @click="toggleTheme"
+        >
+          <v-icon :icon="isDark ? 'mdi-weather-sunny' : 'mdi-weather-night'" size="20" />
+        </v-btn>
 
-      <v-btn
-        v-if="lgAndUp"
-        aria-label="GitHub profile"
-        :href="profile.githubUrl"
-        icon
-        rel="noopener noreferrer"
-        target="_blank"
-        variant="text"
-      >
-        <v-icon icon="mdi-github" />
-      </v-btn>
-
-      <v-btn
-        v-if="lgAndUp"
-        class="ml-2 font-mono"
-        color="primaryContainer"
-        href="#contact"
-      >
-        Let's Connect
-      </v-btn>
-
-      <v-btn
-        v-if="!lgAndUp"
-        aria-label="Open menu"
-        icon
-        variant="text"
-        @click="drawer = true"
-      >
-        <v-icon icon="mdi-menu" />
-      </v-btn>
-    </div>
-  </v-app-bar>
+        <v-btn
+          v-if="!mdAndUp"
+          aria-label="Open menu"
+          density="comfortable"
+          icon
+          variant="text"
+          @click="drawer = true"
+        >
+          <v-icon icon="mdi-menu" />
+        </v-btn>
+      </div>
+    </nav>
+  </header>
 
   <v-navigation-drawer
     v-model="drawer"
+    color="surfaceContainerLow"
     location="right"
     temporary
-    width="280"
+    width="300"
   >
-    <div class="d-flex justify-end pa-2">
+    <div class="d-flex justify-end pa-3">
       <v-btn aria-label="Close menu" icon variant="text" @click="drawer = false">
         <v-icon icon="mdi-close" />
       </v-btn>
     </div>
 
-    <v-list nav>
-      <v-list-item
-        v-for="item in mobileNavItems"
+    <nav aria-label="Mobile" class="drawer-links">
+      <a
+        v-for="item in navItems"
         :key="item.href"
+        class="drawer-link"
         :href="item.href"
-        :title="item.label"
         @click="drawer = false"
-      />
-    </v-list>
+      >{{ item.label }}</a>
+    </nav>
   </v-navigation-drawer>
 </template>
 
 <script lang="ts" setup>
-  import { ref } from 'vue'
+  import { onBeforeUnmount, onMounted, ref } from 'vue'
   import { useDisplay } from 'vuetify'
   import { useAppTheme } from '@/composables/useAppTheme'
-  import { profile } from '@/data/profile'
+  import { navItems } from '@/data/navigation'
 
-  // The 7-item nav no longer fits in the header below `lg` (1145px), unlike
-  // the old 5-item version — so the header's own "desktop" cutoff is now
-  // wider than Vuetify's global `mobile` flag (840px), which other
-  // components (e.g. HeroVisual) still use unchanged.
-  const { lgAndUp } = useDisplay()
+  const { mdAndUp } = useDisplay()
   const { isDark, toggleTheme } = useAppTheme()
 
   const drawer = ref(false)
 
-  const navItems = [
-    { label: 'Projects', href: '#projects' },
-    { label: 'Services', href: '#services' },
-    { label: 'How I Work', href: '#how-i-work' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
-  ]
+  // The pill is transparent over the hero and gains a blurred backdrop once
+  // the page scrolls, so it stays legible over any section.
+  const scrolled = ref(false)
+  function onScroll () {
+    scrolled.value = window.scrollY > 24
+  }
 
-  const mobileNavItems = [{ label: 'Home', href: '#' }, ...navItems]
+  onMounted(() => {
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+  })
+
+  onBeforeUnmount(() => {
+    window.removeEventListener('scroll', onScroll)
+  })
 </script>
 
 <style scoped>
 .app-header {
-  background-color: rgba(var(--v-theme-surfaceContainerLowest), 0.8) !important;
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(var(--v-theme-outlineVariant), 0.5);
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding-inline: 16px;
+  pointer-events: none;
 }
 
-.wordmark {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.nav-pill {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 880px;
+  height: 60px;
+  margin-inline: auto;
+  padding-inline: 24px 10px;
+  border-radius: 9999px;
+  background-color: rgba(var(--v-theme-surfaceContainerHigh), 0.35);
+  border: 1px solid rgba(var(--v-theme-onSurface), 0.08);
+  backdrop-filter: blur(18px) saturate(140%);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.app-header--scrolled .nav-pill {
+  background-color: rgba(var(--v-theme-surfaceContainerHigh), 0.72);
+  border-color: rgba(var(--v-theme-onSurface), 0.1);
+}
+
+.nav-wordmark {
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.05em;
+  color: rgb(var(--v-theme-onSurface));
   text-decoration: none;
+}
+
+/* Centered regardless of the wordmark/actions widths on either side. */
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .nav-link {
+  padding: 8px 12px;
+  border-radius: 9999px;
   font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgb(var(--v-theme-onSurface));
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .nav-link:hover {
-  color: rgb(var(--v-theme-primary));
+  background-color: rgba(var(--v-theme-onSurface), 0.08);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+}
+
+.drawer-links {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 24px;
+}
+
+.drawer-link {
+  padding-block: 14px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: rgb(var(--v-theme-onSurface));
+  text-decoration: none;
+  border-bottom: 1px solid rgba(var(--v-theme-onSurface), 0.06);
 }
 </style>

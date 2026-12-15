@@ -13,223 +13,328 @@
         loading="lazy"
         :src="project.screenshot"
       >
+
+      <span class="project-visual-hint">
+        Try the live demo
+        <v-icon icon="mdi-arrow-top-right" size="16" />
+      </span>
     </a>
 
-    <div class="project-content">
-      <div class="project-content-primary">
-        <p class="project-eyebrow font-mono text-primary">{{ project.tagline }}</p>
+    <div class="project-footer">
+      <div class="project-heading">
         <h3 class="project-title">{{ project.name }}</h3>
-        <p class="project-outcome text-medium-emphasis">{{ project.outcome }}</p>
-
-        <ul class="project-bullets">
-          <li v-for="bullet in project.bullets" :key="bullet">
-            <v-icon color="primary" icon="mdi-check" size="16" />
-            <span>{{ bullet }}</span>
-          </li>
-        </ul>
+        <p class="project-outcome">{{ project.outcome }}</p>
       </div>
 
-      <div class="project-content-secondary">
-        <p class="project-tech-line font-mono text-medium-emphasis">{{ project.tech.join(' · ') }}</p>
+      <div class="project-actions">
+        <button class="project-details-btn" type="button" @click="detailsOpen = true">
+          Case study
+        </button>
 
-        <div class="project-actions">
-          <div class="d-flex flex-wrap align-center ga-3">
-            <v-btn
-              color="primaryContainer"
-              :href="project.demoUrl"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              Try the live demo
-              <v-icon end icon="mdi-open-in-new" />
-            </v-btn>
+        <a
+          v-for="link in project.links"
+          :key="link.label"
+          :aria-label="`${project.name} ${link.label} source on GitHub`"
+          class="project-icon-link"
+          :href="link.url"
+          rel="noopener noreferrer"
+          target="_blank"
+          :title="`${link.label} repo`"
+        >
+          <v-icon :icon="link.icon" size="18" />
+        </a>
 
-            <span class="project-no-signup font-mono text-medium-emphasis">No sign-up needed</span>
-          </div>
-
-          <div class="d-flex flex-wrap ga-4 mt-3">
-            <a
-              v-for="link in project.links"
-              :key="link.label"
-              class="project-link font-mono"
-              :href="link.url"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <v-icon :icon="link.icon" size="18" />
-              {{ link.label }}
-            </a>
-          </div>
-        </div>
-
-        <v-expansion-panels class="project-details" variant="accordion">
-          <v-expansion-panel bg-color="surfaceContainer">
-            <v-expansion-panel-title class="font-mono project-details-title">
-              Technical details
-            </v-expansion-panel-title>
-
-            <v-expansion-panel-text class="project-details-text text-medium-emphasis">
-              <p>{{ project.description }}</p>
-
-              <img
-                v-if="project.extraScreenshot"
-                :alt="project.extraScreenshotAlt"
-                class="project-extra-screenshot"
-                loading="lazy"
-                :src="project.extraScreenshot"
-              >
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
+        <PillButton external :href="project.demoUrl" variant="solid">Live demo</PillButton>
       </div>
     </div>
+
+    <v-dialog v-model="detailsOpen" max-width="820" scrollable>
+      <div class="details surface-card">
+        <div class="details-header">
+          <div>
+            <p class="details-eyebrow">Case study</p>
+            <h3 class="details-title display-heading">{{ project.name }}</h3>
+          </div>
+
+          <v-btn aria-label="Close case study" icon variant="text" @click="detailsOpen = false">
+            <v-icon icon="mdi-close" />
+          </v-btn>
+        </div>
+
+        <div class="details-body">
+          <p class="details-outcome">{{ project.outcome }}</p>
+
+          <ul class="details-bullets">
+            <li v-for="bullet in project.bullets" :key="bullet">
+              <v-icon color="primary" icon="mdi-check" size="18" />
+              <span>{{ bullet }}</span>
+            </li>
+          </ul>
+
+          <img
+            v-if="project.extraScreenshot"
+            :alt="project.extraScreenshotAlt"
+            class="details-screenshot"
+            loading="lazy"
+            :src="project.extraScreenshot"
+          >
+
+          <h4 class="details-subheading">How it's built</h4>
+          <p class="details-description">{{ project.description }}</p>
+
+          <div class="details-tech">
+            <span v-for="tech in project.tech" :key="tech" class="tag-pill">{{ tech }}</span>
+          </div>
+
+          <div class="details-links">
+            <PillButton external :href="project.demoUrl" variant="solid">Try the live demo</PillButton>
+
+            <PillButton
+              v-for="link in project.links"
+              :key="link.label"
+              external
+              :href="link.url"
+              icon="mdi-github"
+            >{{ link.label }}</PillButton>
+          </div>
+        </div>
+      </div>
+    </v-dialog>
   </article>
 </template>
 
 <script lang="ts" setup>
   import type { Project } from '@/types/content'
+  import { ref } from 'vue'
+  import PillButton from './PillButton.vue'
 
   defineProps<{
     project: Project
   }>()
+
+  const detailsOpen = ref(false)
 </script>
 
 <style scoped>
+/* Width is capped by the viewport height too (desktop), so the 16:10
+   screenshot plus footer always fits inside the pinned 100svh slide. */
 .project-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid rgba(var(--v-theme-outlineVariant), 0.3);
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: rgb(var(--v-theme-surfaceContainer));
-  transition: border-color 0.2s ease;
+  width: min(820px, 100%);
+  padding: 10px;
+  border-radius: 24px;
+  background-color: rgba(var(--v-theme-surfaceContainerHigh), 0.75);
+  border: 1px solid rgba(var(--v-theme-onSurface), 0.1);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75);
 }
 
-.project-card:hover {
-  border-color: rgb(var(--v-theme-primary));
-}
-
-.project-visual {
-  display: block;
-  aspect-ratio: 16 / 10;
-  background-color: rgb(var(--v-theme-surface));
-  border-bottom: 1px solid rgba(var(--v-theme-outlineVariant), 0.3);
-}
-
-.project-screenshot {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.project-content {
-  padding: 32px;
-}
-
-/* Two columns at desktop width: left is the pitch (title, outcome,
-   bullets), right is the proof and follow-through (tech, CTA, links,
-   technical details). Below 960px these two divs just stack in DOM
-   order, which is already the original single-column mobile layout. */
-@media (min-width: 960px) {
-  .project-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    gap: 40px;
+@media (min-width: 840px) {
+  .project-card {
+    width: min(820px, calc((100svh - var(--nav-offset) - 160px) * 1.6 + 20px));
   }
 }
 
-.project-eyebrow {
+.project-visual {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: rgb(var(--v-theme-surface));
+}
+
+.project-screenshot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.project-visual:hover .project-screenshot {
+  transform: scale(1.03);
+}
+
+.project-visual-hint {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9999px;
   font-size: 0.8125rem;
-  letter-spacing: 0.05em;
-  margin-bottom: 8px;
+  font-weight: 600;
+  color: #fff;
+  background-color: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.project-visual:hover .project-visual-hint,
+.project-visual:focus-visible .project-visual-hint {
+  opacity: 1;
+  transform: none;
+}
+
+.project-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 8px 6px 10px;
+}
+
+.project-heading {
+  min-width: 0;
+  flex: 1 1 260px;
 }
 
 .project-title {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 12px;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 
 .project-outcome {
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  margin-bottom: 20px;
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: rgb(var(--v-theme-onSurfaceVariant));
 }
 
-.project-bullets {
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-details-btn {
+  padding: 10px 14px;
+  white-space: nowrap;
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgb(var(--v-theme-onSurface));
+  transition: background-color 0.2s ease;
+}
+
+.project-details-btn:hover,
+.project-icon-link:hover {
+  background-color: rgba(var(--v-theme-onSurface), 0.08);
+}
+
+.project-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: rgb(var(--v-theme-onSurface));
+  transition: background-color 0.2s ease;
+}
+
+/* ---- Case study dialog ---- */
+.details {
+  display: flex;
+  flex-direction: column;
+  max-height: 90svh;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: rgb(var(--v-theme-surfaceContainerLow));
+}
+
+.details-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 20px 8px 28px;
+}
+
+.details-eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(var(--v-theme-primary));
+}
+
+.details-title {
+  margin-top: 4px;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+.details-body {
+  overflow-y: auto;
+  padding: 8px 28px 28px;
+}
+
+.details-outcome {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.details-bullets {
   list-style: none;
+  margin: 16px 0 0;
   padding: 0;
-  margin: 0 0 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.project-bullets li {
+.details-bullets li {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  font-size: 0.9375rem;
+  gap: 10px;
   color: rgb(var(--v-theme-onSurfaceVariant));
 }
 
-.project-bullets .v-icon {
-  margin-top: 3px;
+.details-bullets .v-icon {
+  margin-top: 2px;
   flex: 0 0 auto;
 }
 
-.project-tech-line {
-  font-size: 0.75rem;
-  color: rgb(var(--v-theme-onSurfaceVariant));
-  margin-bottom: 24px;
-}
-
-.project-actions {
-  margin-bottom: 8px;
-}
-
-.project-no-signup {
-  font-size: 0.75rem;
-}
-
-.project-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.875rem;
-  color: rgb(var(--v-theme-onSurface));
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.project-link:hover {
-  color: rgb(var(--v-theme-primary));
-}
-
-.project-details {
-  margin-top: 16px;
-  border: 1px solid rgba(var(--v-theme-outlineVariant), 0.3);
-  border-radius: 4px;
-}
-
-.project-details-title {
-  font-size: 0.875rem;
-  min-height: 48px;
-}
-
-.project-details-text {
-  font-size: 0.9375rem;
-  line-height: 1.6;
-}
-
-.project-extra-screenshot {
+.details-screenshot {
   display: block;
   width: 100%;
-  margin-top: 16px;
-  border-radius: 4px;
-  border: 1px solid rgba(var(--v-theme-outlineVariant), 0.3);
+  margin-top: 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(var(--v-theme-onSurface), 0.08);
+}
+
+.details-subheading {
+  margin-top: 28px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.details-description {
+  margin-top: 8px;
+  line-height: 1.65;
+  color: rgb(var(--v-theme-onSurfaceVariant));
+}
+
+.details-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.details-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
 }
 </style>

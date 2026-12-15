@@ -36,20 +36,19 @@
     const group = new THREE.Group()
     scene.add(group)
 
-    // Cobalt accent matches the theme's `primaryContainer` color. Hardcoded
-    // as a hex number because Three.js materials need a plain color value,
-    // not a live CSS variable — this won't re-tint on a light/dark toggle,
-    // which is fine here since the design uses this exact accent in both.
+    // Warm accent matching the dark theme's `primary` (#f4b27c). Hardcoded
+    // because Three.js materials need a plain color value, not a live CSS
+    // variable; the warm tone reads well on both the dark and light hero.
     const wireMaterial = new THREE.MeshPhongMaterial({
-      color: 0x25_63_eb,
+      color: 0xf4_b2_7c,
       wireframe: true,
       transparent: true,
-      opacity: 0.4,
+      opacity: 0.45,
     })
     const coreMaterial = new THREE.MeshPhongMaterial({
-      color: 0x25_63_eb,
-      emissive: 0x25_63_eb,
-      emissiveIntensity: 0.5,
+      color: 0xff_e4_cc,
+      emissive: 0xf4_b2_7c,
+      emissiveIntensity: 0.6,
     })
     disposables.push(wireMaterial, coreMaterial)
 
@@ -123,8 +122,8 @@
   position: absolute;
   inset: 0;
   left: 45%;
-  z-index: 0;
-  opacity: 0.55;
+  z-index: -1;
+  opacity: 0.7;
   pointer-events: none;
 }
 </style>

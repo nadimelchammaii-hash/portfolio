@@ -10,16 +10,18 @@ My personal portfolio site: a single-page site that presents my work as a full-s
 
 The site walks a visitor (usually a client or recruiter) from "who is this?" to "how do I contact them?":
 
-- **Hero**: headline, availability badge, and an animated 3D visual built with Three.js
-- **Projects**: featured projects (AskMyDocs, PulseBoard, TrackMyWallet), each with screenshots, tech stack, source links, and a **live demo** you can try
-- **Services**: the kinds of freelance work I take on
-- **How I work**: my process, step by step
-- **Experience & education**: work history and degree
-- **Skills**: grouped tech stack
-- **About & contact**: short bio, email, GitHub, LinkedIn, Upwork, and a downloadable CV
+- **Hero**: headline, availability badge, an animated 3D visual (Three.js) over a warm glow, and a giant `nadim.dev` wordmark
+- **Services**: what I offer, plus a scrolling marquee of my tech stack
+- **Projects**: AskMyDocs, PulseBoard, and TrackMyWallet as sticky cards that stack as you scroll, each with its name scrolling behind it, a **live demo** link, source links, and a "Case study" dialog with the technical details
+- **Process**: four step cards, from first call to handover
+- **Experience**: work history, plus a downloadable CV
+- **About**: short bio, education, and languages
+- **Contact**: email, Upwork, and a contact form
 
 It also has:
 
+- A floating pill navigation bar
+- Content that fades in as you scroll (turned off when the visitor prefers reduced motion)
 - Dark theme by default, with a light/dark toggle that remembers your choice
 - Responsive layout for phone, tablet, and desktop
 - Open Graph and Twitter card metadata, so links shared on social media show a preview image
@@ -34,7 +36,7 @@ It also has:
 | Routing | Vue Router |
 | 3D / animation | [Three.js](https://threejs.org/) |
 | Styling | SCSS (Vuetify settings + scoped component styles) |
-| Fonts | Inter, Space Grotesk, JetBrains Mono (via Fontsource) |
+| Fonts | Inter (via Fontsource) |
 | Icons | Material Design Icons |
 | Code quality | ESLint (`eslint-config-vuetify`), `vue-tsc` type checking |
 | Hosting | Vercel |
@@ -81,11 +83,11 @@ src/
 ├── components/
 │   ├── layout/            # header (nav + theme toggle) and footer
 │   ├── sections/          # one component per page section (Hero, Projects, ...)
-│   └── ui/                # reusable cards, chips, headings, 3D hero visual
+│   └── ui/                # cards, pill buttons, marquee, headings, 3D hero visual
 ├── data/                  # all site content: profile, projects, skills, experience, ...
 ├── types/content.ts       # TypeScript types for the content in data/
 ├── composables/           # useAppTheme (light/dark toggle + persistence)
-├── plugins/               # Vuetify and router setup
+├── plugins/               # Vuetify, router, and the v-reveal scroll animation
 └── styles/                # global SCSS and Vuetify settings
 public/                    # CV, favicons, OG image, project screenshots
 ```

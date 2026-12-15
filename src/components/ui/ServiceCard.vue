@@ -1,10 +1,16 @@
 <template>
-  <v-card class="service-card" elevation="0">
-    <v-icon color="primary" :icon="service.icon" size="32" />
-    <h3 class="service-title">{{ service.title }}</h3>
-    <p class="service-description text-medium-emphasis">{{ service.description }}</p>
-    <p class="service-deliverable font-mono text-medium-emphasis">{{ service.deliverable }}</p>
-  </v-card>
+  <article class="service-card surface-card">
+    <div class="service-header">
+      <span class="service-icon">
+        <v-icon :icon="service.icon" size="20" />
+      </span>
+
+      <h3 class="service-title">{{ service.title }}</h3>
+    </div>
+
+    <p class="service-description">{{ service.description }}</p>
+    <p class="service-deliverable">{{ service.deliverable }}</p>
+  </article>
 </template>
 
 <script lang="ts" setup>
@@ -17,33 +23,49 @@
 
 <style scoped>
 .service-card {
-  padding: 32px 24px;
-  background-color: rgb(var(--v-theme-surfaceContainer));
-  border: 1px solid rgba(var(--v-theme-outlineVariant), 0.3);
-  border-radius: 4px;
-  transition: border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
 }
 
-.service-card:hover {
-  border-color: rgb(var(--v-theme-primary));
+.service-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.service-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: rgb(var(--v-theme-onSurface));
+  background-color: rgba(var(--v-theme-onSurface), 0.06);
+  border: 1px solid rgba(var(--v-theme-onSurface), 0.08);
 }
 
 .service-title {
-  font-family: var(--font-heading);
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin-top: 20px;
-  margin-bottom: 8px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
 }
 
 .service-description {
-  font-size: 0.9375rem;
-  line-height: 1.5;
+  margin-top: 18px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgb(var(--v-theme-onSurfaceVariant));
 }
 
 .service-deliverable {
-  font-size: 0.75rem;
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 0.875rem;
   line-height: 1.5;
-  margin-top: 12px;
+  color: rgba(var(--v-theme-onSurface), 0.5);
 }
 </style>
