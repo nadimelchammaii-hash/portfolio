@@ -5,7 +5,7 @@ export const skillGroups: SkillGroup[] = [
     id: 'frontend',
     label: 'Frontend',
     icon: 'mdi-web',
-    skills: ['Vue.js', 'Vuetify', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
+    skills: ['Vue.js', 'Nuxt', 'Vuetify', 'Tailwind CSS', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'GSAP'],
   },
   {
     id: 'backend',
@@ -23,6 +23,6 @@ export const skillGroups: SkillGroup[] = [
     id: 'tools',
     label: 'Tools & Practices',
     icon: 'mdi-toolbox-outline',
-    skills: ['Git/GitHub', 'REST APIs', 'Docker', 'GitHub Actions', 'Caddy'],
+    skills: ['Git/GitHub', 'REST APIs', 'Docker', 'GitHub Actions', 'Caddy', 'Vercel'],
   },
 ]

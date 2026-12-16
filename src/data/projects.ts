@@ -76,4 +76,28 @@ export const projects: Project[] = [
     extraScreenshot: '/projects/secondary/trackmywallet.webp',
     extraScreenshotAlt: 'TrackMyWallet dashboard showing account balance, income, expenses, savings, recent transactions and goal progress',
   },
+  {
+    id: 'atelier-nour',
+    slug: 'atelier-nour',
+    name: 'Atelier Nour',
+    tagline: 'Featured Project',
+    outcome: 'A bilingual English / Arabic portfolio website for an architecture & interiors studio.',
+    bullets: [
+      'Full Arabic version with right-to-left layout',
+      'Filterable projects, each with its own page',
+      'Lighthouse scores of 90–100 on mobile',
+    ],
+    description:
+      'A portfolio website for an architecture and interiors studio, built as a showcase template around a fictional studio. Every page exists in English and Arabic, with a full right-to-left layout, localized routes (/projects/<slug> and /ar/projects/<slug>), hreflang tags and an Arabic font that only loads on Arabic pages. Projects are filterable by category, and each one gets its own detail page with previous / next navigation; the pages, filters, sitemap and photo credits are all generated from a single data file, so adding a project is one entry. Built with Nuxt 3 and statically generated, styled with Tailwind CSS, with smooth scrolling (Lenis) and scroll-triggered animations (GSAP) that respect reduced-motion settings. Photos come from Unsplash through @nuxt/image with responsive srcsets and modern formats, keeping Lighthouse at 90–100 for performance and 100 for accessibility, best practices and SEO. Deployed on Vercel.',
+    tech: ['Nuxt 3', 'Vue.js', 'Tailwind CSS', 'Nuxt i18n', 'GSAP', 'Lenis', 'Vercel'],
+    demoUrl: 'https://ateliernourhaddad.vercel.app',
+    links: [
+      { label: 'Source code', url: 'https://github.com/nadimelchammaii-hash/atelier-Nour-portfolio', icon: 'mdi-github' },
+    ],
+    variant: 'featured',
+    screenshot: '/projects/atelier-nour.webp',
+    screenshotAlt: 'Atelier Nour home page with a full-screen landscape photo and the studio name in a large serif',
+    extraScreenshot: '/projects/secondary/atelier-nour.webp',
+    extraScreenshotAlt: 'Atelier Nour projects page with category filters for exterior, interior and landscape work',
+  },
 ]

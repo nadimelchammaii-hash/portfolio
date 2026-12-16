@@ -12,7 +12,7 @@ The site walks a visitor (usually a client or recruiter) from "who is this?" to 
 
 - **Hero**: headline, availability badge, an animated 3D visual (Three.js) over a warm glow, and a giant `nadim.dev` wordmark
 - **Services**: what I offer, plus a scrolling marquee of my tech stack
-- **Projects**: AskMyDocs, PulseBoard, and TrackMyWallet as sticky cards that stack as you scroll, each with its name scrolling behind it, a **live demo** link, source links, and a "Case study" dialog with the technical details
+- **Projects**: AskMyDocs, PulseBoard, TrackMyWallet and Atelier Nour as sticky cards that stack as you scroll, each with its name scrolling behind it, a **live demo** link, source links, and a "Case study" dialog with the technical details
 - **Process**: four step cards, from first call to handover
 - **Experience**: work history, plus a downloadable CV
 - **About**: short bio, education, and languages
