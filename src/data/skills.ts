@@ -5,7 +5,7 @@ export const skillGroups: SkillGroup[] = [
     id: 'frontend',
     label: 'Frontend',
     icon: 'mdi-web',
-    skills: ['Vue.js', 'Nuxt', 'Vuetify', 'Tailwind CSS', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'GSAP'],
+    skills: ['Vue.js', 'Nuxt', 'React', 'Next.js', 'Vuetify', 'Tailwind CSS', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'GSAP'],
   },
   {
     id: 'backend',
@@ -17,7 +17,7 @@ export const skillGroups: SkillGroup[] = [
     id: 'database',
     label: 'Database',
     icon: 'mdi-database',
-    skills: ['MySQL', 'PostgreSQL', 'SQL Server', 'Redis', 'pgvector'],
+    skills: ['MySQL', 'PostgreSQL', 'SQL Server', 'Redis', 'pgvector', 'Supabase'],
   },
   {
     id: 'tools',

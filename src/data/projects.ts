@@ -52,6 +52,28 @@ export const projects: Project[] = [
     extraScreenshotAlt: 'PulseBoard task detail panel showing status, priority, assignee, due date and comments',
   },
   {
+    id: 'velora',
+    slug: 'velora',
+    name: 'Velora',
+    tagline: 'Featured Project',
+    outcome: 'A salon management app built for a real beauty salon in Lebanon: appointments, checkout, cash drawer, stock and profit.',
+    bullets: [
+      'Check out the whole day\'s appointments in one go',
+      'Cash drawer, stock and expenses kept consistent by the database',
+      'Net profit reports by month, year or custom range',
+    ],
+    description:
+      'A web app built for a real women\'s beauty salon in Lebanon and shown here as Velora, a rebranded demo. It runs the day from a phone or tablet: appointments, checkout of one appointment or the whole rest of the day at once, a cash drawer that is opened with a float and closed by counting the cash, product stock with a full movement history and weighted average cost, expenses, and reports up to net profit by month, year or custom range. Built with Next.js 16 (App Router, Server Components, Server Actions, Cache Components), React 19 and TypeScript on Supabase. Money and stock are saved all-or-nothing: a sale, its lines, the stock movements and the drawer total are written by one Postgres function in a single transaction, and triggers enforce the rules (one open drawer at a time, closed drawers frozen). Every table is protected by Row Level Security, every Server Action checks the user again on the server, and dates follow the salon\'s time zone. The live demo runs on its own Supabase project: a Postgres function rebuilds six months of consistent sample data and pg_cron resets it every 3 hours, with a self-check that stock matches its history. About 200 Vitest tests cover validation, money and date logic, and the database itself. Deployed on Vercel.',
+    tech: ['Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Zod', 'Recharts', 'Vitest', 'Vercel'],
+    demoUrl: 'https://velora-salon-demo.vercel.app',
+    links: [],
+    variant: 'featured',
+    screenshot: '/projects/velora.webp',
+    screenshotAlt: 'Velora Today page with the day\'s appointments, the open cash drawer and the demo tour',
+    extraScreenshot: '/projects/secondary/velora.webp',
+    extraScreenshotAlt: 'Velora net profit report with a monthly bar chart showing one loss month, and the sales and expenses breakdown',
+  },
+  {
     id: 'trackmywallet',
     slug: 'trackmywallet',
     name: 'TrackMyWallet',
