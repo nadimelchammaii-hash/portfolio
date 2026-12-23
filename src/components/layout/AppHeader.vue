@@ -14,6 +14,14 @@
         </div>
 
         <div class="nav-actions">
+          <PillButton
+            v-if="mdAndUp"
+            aria-label="Download CV"
+            class="nav-cv"
+            :href="profile.cvUrl"
+            icon="mdi-download"
+          >CV</PillButton>
+
           <v-btn
             :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
             density="comfortable"
@@ -55,6 +63,13 @@
             :href="item.href"
             @click="menuOpen = false"
           >{{ item.label }}</a>
+
+          <PillButton
+            class="nav-menu-cv"
+            :href="profile.cvUrl"
+            icon="mdi-download"
+            @click="menuOpen = false"
+          >Download CV</PillButton>
         </nav>
       </div>
     </div>
@@ -64,8 +79,10 @@
 <script lang="ts" setup>
   import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
   import { useDisplay } from 'vuetify'
+  import PillButton from '@/components/ui/PillButton.vue'
   import { useAppTheme } from '@/composables/useAppTheme'
   import { navItems } from '@/data/navigation'
+  import { profile } from '@/data/profile'
 
   const { mdAndUp } = useDisplay()
   const { isDark, toggleTheme } = useAppTheme()
@@ -182,6 +199,24 @@
 .nav-actions {
   display: flex;
   align-items: center;
+  gap: 6px;
+}
+
+/* Compact pill: the centered links leave little room on the right. */
+.nav-actions .nav-cv {
+  min-height: 40px;
+  gap: 10px;
+  padding: 4px 4px 4px 16px;
+}
+
+.nav-actions .nav-cv :deep(.pill-button-icon) {
+  width: 30px;
+  height: 30px;
+}
+
+.nav-menu-cv {
+  align-self: flex-start;
+  margin-top: 12px;
 }
 
 .nav-menu {
